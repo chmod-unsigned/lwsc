@@ -1,0 +1,52 @@
+2026-08-07 11:11:23 [INFO] Initial state: HEADQUARTER (Main: HEADQUARTER)
+2026-08-07 11:11:23 [INFO] Initial state: HEADQUARTER (Main: HEADQUARTER)
+2026-08-07 11:11:23 [INFO] State changed: HEADQUARTER -> AREA (Main: AREA)
+2026-08-07 11:11:36 [INFO] Initial state: HEADQUARTER (Main: HEADQUARTER)
+2026-08-07 11:12:31 [INFO] Initial state: MAP (Main: MAP)
+2026-08-07 11:13:24 [INFO] Initial state: HEADQUARTER (Main: HEADQUARTER)
+2026-08-07 11:13:37 [INFO] Initial state: AREA (Main: AREA)
+2026-08-07 11:14:56 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:15:14 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:15:43 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:17:30 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:18:12 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:18:15 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:18:16 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:18:24 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:18:26 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:18:31 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:18:32 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:18:46 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:18:48 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:18:53 [INFO] State changed (AREA -> MAP) -> Main state: MAP
+2026-08-07 11:19:00 [INFO] State changed (MAP -> AREA) -> Main state: AREA
+2026-08-07 11:19:16 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:19:18 [INFO] State changed (UNKNOWN -> SEARCH) -> Main state: AREA, Sub state: SEARCH
+2026-08-07 11:19:55 [INFO] State changed (SEARCH -> AREA) -> Main state: AREA
+2026-08-07 11:19:59 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:20:11 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:20:42 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:20:43 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:20:45 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:20:47 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:20:55 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:21:10 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:21:12 [INFO] State changed (AREA -> MAP) -> Main state: MAP
+2026-08-07 11:21:18 [INFO] State changed (MAP -> UNKNOWN) -> Main state: MAP
+2026-08-07 11:21:19 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:21:26 [INFO] State changed (HEADQUARTER -> AREA) -> Main state: AREA
+2026-08-07 11:22:17 [INFO] State changed (AREA -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:24:07 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:25:37 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:25:39 [INFO] State changed (HEADQUARTER -> MAP) -> Main state: MAP
+2026-08-07 11:25:41 [INFO] State changed (MAP -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:25:53 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:26:14 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:27:05 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:27:33 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:27:53 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:27:57 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:27:59 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:28:01 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:28:04 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:29:43 [INFO] Initial state -> Main state: HEADQUARTER

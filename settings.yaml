@@ -1,0 +1,121 @@
+shortcuts:
+  global:
+    action_settings: <ctrl>+o
+    action_pause: <ctrl>+p
+    action_help: <ctrl>+h
+    action_search: <ctrl>+s
+  search:
+    action_special: <ctrl>+s
+parameters:
+  current_mode: none
+  language: en
+  help_enabled: false
+  gift_enabled: false
+  mail_enabled: false
+  stamina_enabled: false
+  inactivity_timeout: 5.0
+  morning_routine_enabled: false
+  claim_main_shop_enabled: false
+  search_enabled: false
+mode_schedules:
+  play:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+    end_time: ''
+  claim_main_shop:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+action_schedules:
+  help:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  gift:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  mail:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  stamina:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  morning_routine:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  claim_main_shop:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  search:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00

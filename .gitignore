@@ -1,0 +1,8 @@
+.idea/
+.vscode/
+env/
+__pycache__/
+*.png
+screenshots/
+!screenshots/.gitkeep
+porygon/
