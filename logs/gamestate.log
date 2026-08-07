@@ -50,3 +50,138 @@
 2026-08-07 11:28:01 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
 2026-08-07 11:28:04 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
 2026-08-07 11:29:43 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:36:04 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:37:19 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:38:23 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:39:19 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:41:09 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:43:22 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:43:38 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:43:39 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 11:43:42 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 11:43:53 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 11:44:25 [INFO] State changed (AREA -> SEARCH) -> Main state: AREA, Sub state: SEARCH
+2026-08-07 11:44:33 [INFO] State changed (SEARCH -> AREA) -> Main state: AREA
+2026-08-07 11:45:30 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 11:47:05 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:47:05 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:49:28 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:49:51 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:51:32 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:54:09 [INFO] Initial state -> Main state: AREA
+2026-08-07 11:57:24 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 11:59:35 [INFO] Initial state -> Main state: AREA
+2026-08-07 12:00:56 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 12:01:50 [INFO] Initial state -> Main state: AREA
+2026-08-07 12:17:05 [INFO] Initial state -> Main state: AREA
+2026-08-07 12:17:26 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:20:46 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 12:22:02 [INFO] Initial state -> Main state: AREA
+2026-08-07 12:23:42 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:23:43 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 12:23:46 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 12:23:48 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 12:23:50 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:24:14 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 12:24:39 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:24:45 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 12:28:58 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 12:29:35 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 12:30:17 [INFO] Initial state -> Main state: AREA
+2026-08-07 12:30:32 [INFO] State changed (AREA -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 12:30:37 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 12:30:40 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 12:30:42 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:31:41 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 12:31:52 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 12:31:55 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 12:31:58 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 12:52:32 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 12:53:04 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:15:16 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:15:29 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:15:33 [INFO] State changed (UNKNOWN -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:18:38 [INFO] State changed (RADAR_TASK -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:20:03 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:20:23 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:20:41 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:20:42 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:20:50 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:20:52 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:20:56 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:21:03 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:21:04 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:21:08 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:21:10 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:21:13 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:21:14 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:21:19 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:21:20 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:22:49 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:22:55 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:23:03 [INFO] State changed (HEADQUARTER -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:23:08 [INFO] State changed (RADAR_TASK -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:23:43 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:23:44 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:23:46 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:23:53 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:24:01 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:24:47 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:24:53 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:32:40 [INFO] State changed (RADAR_TASK -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:32:44 [INFO] State changed (UNKNOWN -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:39:51 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:40:26 [INFO] Initial state -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:40:47 [INFO] State changed (RADAR_TASK -> AREA) -> Main state: AREA
+2026-08-07 14:41:02 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:41:26 [INFO] State changed (RADAR_TASK -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:41:30 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:41:33 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:41:36 [INFO] State changed (RADAR_TASK -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:41:40 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:41:42 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:41:45 [INFO] State changed (RADAR_TASK -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:41:46 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:41:49 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 14:41:50 [INFO] State changed (RADAR_TASK -> AREA) -> Main state: AREA
+2026-08-07 14:41:53 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:41:54 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:42:01 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:43:01 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:43:57 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:44:01 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 14:44:04 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 14:44:07 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 14:44:10 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 14:53:17 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 14:53:54 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 16:49:49 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 16:50:17 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 16:50:41 [INFO] State changed (RADAR_TASK -> AREA) -> Main state: AREA
+2026-08-07 16:50:52 [INFO] State changed (AREA -> RADAR_TASK) -> Main state: AREA, Sub state: RADAR_TASK
+2026-08-07 16:50:57 [INFO] State changed (RADAR_TASK -> AREA) -> Main state: AREA
+2026-08-07 16:52:23 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 16:52:25 [INFO] State changed (UNKNOWN -> HEADQUARTER) -> Main state: HEADQUARTER
+2026-08-07 16:52:29 [INFO] State changed (HEADQUARTER -> UNKNOWN) -> Main state: HEADQUARTER
+2026-08-07 16:52:32 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 16:52:35 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 16:53:19 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 16:53:52 [INFO] State changed (AREA -> MAP) -> Main state: MAP
+2026-08-07 17:00:15 [INFO] State changed (MAP -> UNKNOWN) -> Main state: MAP
+2026-08-07 17:00:17 [INFO] State changed (UNKNOWN -> MAP) -> Main state: MAP
+2026-08-07 17:00:25 [INFO] State changed (MAP -> AREA) -> Main state: AREA
+2026-08-07 17:00:26 [INFO] State changed (AREA -> MAP) -> Main state: MAP
+2026-08-07 17:00:32 [INFO] State changed (MAP -> UNKNOWN) -> Main state: MAP
+2026-08-07 17:00:34 [INFO] State changed (UNKNOWN -> SEARCH) -> Main state: AREA, Sub state: SEARCH
+2026-08-07 17:00:36 [INFO] State changed (SEARCH -> AREA) -> Main state: AREA
+2026-08-07 17:00:42 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 17:00:51 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 17:00:54 [INFO] State changed (AREA -> SEARCH) -> Main state: AREA, Sub state: SEARCH
+2026-08-07 17:01:04 [INFO] State changed (SEARCH -> AREA) -> Main state: AREA
+2026-08-07 17:01:06 [INFO] State changed (AREA -> MAP) -> Main state: MAP
+2026-08-07 17:01:45 [INFO] State changed (MAP -> UNKNOWN) -> Main state: MAP
+2026-08-07 17:02:09 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA
+2026-08-07 17:09:48 [INFO] Initial state -> Main state: HEADQUARTER
+2026-08-07 17:10:38 [INFO] Initial state -> Main state: AREA
+2026-08-07 17:11:47 [INFO] State changed (AREA -> UNKNOWN) -> Main state: AREA
+2026-08-07 17:11:56 [INFO] State changed (UNKNOWN -> AREA) -> Main state: AREA

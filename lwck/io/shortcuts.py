@@ -37,14 +37,32 @@ class ShortcutManager:
 
     def _register_builtin_handlers(self):
         """Register all built-in global and state-specific handlers."""
-        # Global handlers
+        # Global control handlers
         self.register_handler("action_settings", self._open_settings_gui)
+        self.register_handler("action_play_menu", self._open_play_gui)
         self.register_handler("action_pause", self._on_pause_action)
-        self.register_handler("action_help", self._on_help_action)
-        self.register_handler("action_search", self._on_search_action)
+        self.register_handler("action_stop_doing", self._on_stop_doing_action)
+
+        # Register direct execution handlers for all available actions
+        from lwck.bot.actions import AVAILABLE_ACTIONS
+        for action in AVAILABLE_ACTIONS:
+            act_id = action.id
+            def make_action_handler(aid=act_id):
+                def _handler():
+                    if self.engine:
+                        print(f"[Shortcuts] Shortcut triggered: playing action '{aid}'")
+                        self.engine.play_action(aid)
+                return _handler
+
+            self.register_handler(f"action_{act_id}", make_action_handler(act_id))
+            self.register_handler(act_id, make_action_handler(act_id))
 
         # Search state handlers
         self.register_handler("action_special", self._on_search_special, state="search")
+
+        # Radar Task state handlers
+        self.register_handler("action_exit_radar_task", self._on_radar_task_exit, state="radar_task")
+        self.register_handler("action_quick_claim_execute", self._on_radar_task_quick_claim_execute, state="radar_task")
 
     # --- Core Dispatch ---
 
@@ -110,22 +128,19 @@ class ShortcutManager:
 
         from lwck.gui.settings_window import open_settings
 
-        if self.engine and not self.engine.is_paused:
-            print("[Shortcuts] Auto-pausing bot while settings are open...")
-            self.engine.is_paused = True
-            self._was_paused_by_settings = True
-        else:
-            self._was_paused_by_settings = False
-
         def on_close():
             self._is_settings_open = False
             self._reload_hotkeys()
             print("[Shortcuts] Settings saved and shortcuts reloaded.")
-            if self._was_paused_by_settings and self.engine:
-                print("[Shortcuts] Resuming bot after settings closed...")
-                self.engine.is_paused = False
 
         gui_thread = threading.Thread(target=open_settings, args=(self.engine, on_close,), daemon=True)
+        gui_thread.start()
+
+    def _open_play_gui(self):
+        print("[Shortcuts] Opening quick play window (Ctrl+U)...")
+        from lwck.gui.play_window import open_play_gui
+
+        gui_thread = threading.Thread(target=open_play_gui, args=(self.engine,), daemon=True)
         gui_thread.start()
 
     def _on_pause_action(self):
@@ -134,26 +149,9 @@ class ShortcutManager:
             state = "PAUSED" if is_paused else "RESUMED"
             print(f"[Shortcuts] Bot is now {state}!")
 
-    def _on_help_action(self):
-        is_enabled = settings.get_parameter("help_enabled")
-        new_state = not is_enabled
-        settings.set_parameter("help_enabled", new_state)
-        print(f"[Shortcuts] Help action toggled. Now: {'Enabled' if new_state else 'Disabled'}")
-
-    def _on_search_action(self):
-        """Global: navigate to the search screen."""
-        if not self.engine:
-            return
-        coords = self.engine.get_coordinates()
-        if not coords:
-            print("[Shortcuts] Search: coordinates unavailable.")
-            return
-        screen = self.engine.get_screenshot()
-        if screen is None:
-            print("[Shortcuts] Search: failed to capture screen.")
-            return
-        from lwck.bot.actions.search import SearchAction
-        SearchAction().execute(self.engine, screen, coords, self.engine.detector)
+    def _on_stop_doing_action(self):
+        if self.engine:
+            self.engine.stop_doing()
 
     # --- State-specific Handlers ---
 
@@ -169,6 +167,28 @@ class ShortcutManager:
             return
         from lwck.bot.workflow.search import SearchWorkflow
         SearchWorkflow().navigate_to_sub("special", self.engine, screen, coords, self.engine.detector)
+
+    def _on_radar_task_exit(self):
+        """In RADAR_TASK state: press ESC to exit radar task mode."""
+        if not self.engine:
+            return
+        print("[Shortcuts] Dispatching ESC in RADAR_TASK state -> Exiting Radar Task")
+        from lwck.bot.workflow.radar_task import RadarTaskWorkflow
+        RadarTaskWorkflow().exit(self.engine)
+
+    def _on_radar_task_quick_claim_execute(self):
+        """In RADAR_TASK state: press Ctrl+Y to click claim_all or quick_execute button."""
+        if not self.engine:
+            return
+        coords = self.engine.get_coordinates()
+        if not coords:
+            return
+        screen = self.engine.get_screenshot()
+        if screen is None:
+            return
+        print("[Shortcuts] Dispatching Ctrl+Y in RADAR_TASK state -> Quick Claim / Execute")
+        from lwck.bot.workflow.radar_task import RadarTaskWorkflow
+        RadarTaskWorkflow().quick_claim_or_execute(self.engine, screen, coords, self.engine.detector)
 
     # --- Hotkey Management ---
 

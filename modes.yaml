@@ -1,0 +1,6 @@
+custom_modes:
+- id: custom_current_user_info
+  display_name: Current User Info
+  actions:
+  - area_center_base
+  - click_center_map

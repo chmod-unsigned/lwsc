@@ -19,6 +19,7 @@ class GameState(Enum):
     SEARCH_FRIEND = auto()
     SEARCH_ENEMY = auto()
     SEARCH_ALLIANCE = auto()
+    RADAR_TASK = auto()
 
 # Set of main states
 MAIN_STATES = {GameState.HEADQUARTER, GameState.AREA, GameState.MAP}
@@ -30,6 +31,7 @@ STATE_PREREQUISITES: dict[GameState, GameState] = {
     GameState.SEARCH_FRIEND: GameState.SEARCH,
     GameState.SEARCH_ENEMY: GameState.SEARCH,
     GameState.SEARCH_ALLIANCE: GameState.SEARCH,
+    GameState.RADAR_TASK: GameState.AREA,
 }
 
 # Known template indicators for states
@@ -40,6 +42,10 @@ STATE_TEMPLATES: dict[GameState, str | list[str]] = {
     GameState.MAIN_SHOP_HOT_DEALS: "assets/lw/en/main_shop_hot_deals_selected.png",
     GameState.MAIN_SHOP_MALL: "assets/lw/en/main_shop_mall_selected.png",
     GameState.SEARCH: "assets/lw/en/search/favorite.png",
+    GameState.RADAR_TASK: [
+        "assets/lw/button/radar_task/radar_help.png",
+        "assets/lw/en/radar_task/radar_help.png",
+    ],
 }
 
 class GameStateDetector:

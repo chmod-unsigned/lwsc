@@ -5,6 +5,25 @@ from abc import ABC, abstractmethod
 import mss
 import cv2
 import numpy as np
+import glob
+import atexit
+
+def clean_screenshots(output_dir: str = "screenshots"):
+    """
+    Deletes all .png files inside the screenshots directory upon exit.
+    """
+    if not os.path.exists(output_dir):
+        return
+    png_files = glob.glob(os.path.join(output_dir, "*.png"))
+    for filepath in png_files:
+        try:
+            os.remove(filepath)
+        except Exception as e:
+            print(f"[ScreenshotManager] Failed to delete {filepath}: {e}")
+    if png_files:
+        print(f"[ScreenshotManager] Cleaned up {len(png_files)} screenshot PNG file(s).")
+
+atexit.register(clean_screenshots)
 
 class Screenshot(ABC):
     @abstractmethod
@@ -67,6 +86,9 @@ class ScreenshotOSX(Screenshot):
 class ScreenshotManager:
     def __init__(self):
         self._os_screenshot = self._bootstrap_os_screenshot()
+
+    def clean_screenshots(self, output_dir: str = "screenshots"):
+        clean_screenshots(output_dir)
 
     def _bootstrap_os_screenshot(self) -> Screenshot:
         if sys.platform.startswith("win"):

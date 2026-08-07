@@ -4,8 +4,14 @@ shortcuts:
     action_pause: <ctrl>+p
     action_help: <ctrl>+h
     action_search: <ctrl>+s
+    action_stop_doing: <shift>+s
+    action_gift: <ctrl>+g
+    action_radar_task: <ctrl>+r
   search:
     action_special: <ctrl>+s
+  radar_task:
+    action_exit_radar_task: <esc>
+    action_quick_claim_execute: <ctrl>+y
 parameters:
   current_mode: none
   language: en
@@ -17,6 +23,13 @@ parameters:
   morning_routine_enabled: false
   claim_main_shop_enabled: false
   search_enabled: false
+  current_action: click_center_map
+  custom_modes:
+  - id: custom_current_user_info
+    display_name: Current User Info
+    actions:
+    - area_center_base
+    - click_center_map
 mode_schedules:
   play:
     enabled: true
@@ -41,6 +54,19 @@ mode_schedules:
     - saturday
     - sunday
     start_time: 00:00
+    end_time: ''
+  custom_current_user_info:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+    end_time: ''
 action_schedules:
   help:
     enabled: true
@@ -109,6 +135,50 @@ action_schedules:
     - sunday
     start_time: 00:00
   search:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  none:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  area_center_base:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  click_center_map:
+    enabled: true
+    days:
+    - monday
+    - tuesday
+    - wednesday
+    - thursday
+    - friday
+    - saturday
+    - sunday
+    start_time: 00:00
+  radar_task:
     enabled: true
     days:
     - monday

@@ -6,17 +6,26 @@ SETTINGS_FILE = "settings.yaml"
 DEFAULT_SETTINGS = {
     "shortcuts": {
         "global": {
-            "action_settings": "<ctrl>+<alt>+s",
+            "action_settings": "<ctrl>+o",
+            "action_play_menu": "<ctrl>+u",
+            "action_stop_doing": "<shift>+s",
             "action_pause": "<ctrl>+p",
             "action_help": "<ctrl>+h",
             "action_search": "<ctrl>+s",
+            "action_gift": "<ctrl>+g",
+            "action_radar_task": "<ctrl>+r",
         },
         "search": {
             "action_special": "<ctrl>+s",
         },
+        "radar_task": {
+            "action_exit_radar_task": "<esc>",
+            "action_quick_claim_execute": "<ctrl>+y",
+        },
     },
     "parameters": {
         "current_mode": "none",
+        "current_action": "none",
         "language": "en",
         "inactivity_timeout": 5.0,
         "morning_routine_enabled": True,
@@ -133,6 +142,30 @@ class SettingsManager:
             self.settings["action_schedules"] = {}
         self.settings["action_schedules"][action_id] = schedule_dict
         self._save(self.settings)
+
+MODES_FILE = "modes.yaml"
+
+def load_custom_modes(filepath: str = MODES_FILE) -> list[dict]:
+    """Loads custom modes sequence configuration from modes.yaml."""
+    if not os.path.exists(filepath):
+        return []
+    try:
+        with open(filepath, 'r') as f:
+            data = yaml.safe_load(f) or {}
+            return data.get("custom_modes", [])
+    except Exception as e:
+        print(f"[Settings] Failed to load {filepath}: {e}")
+        return []
+
+def save_custom_modes(modes_list: list[dict], filepath: str = MODES_FILE):
+    """Saves custom modes sequence configuration to modes.yaml."""
+    try:
+        data = {"custom_modes": modes_list}
+        with open(filepath, 'w') as f:
+            yaml.dump(data, f, default_flow_style=False, sort_keys=False)
+        print(f"[Settings] Saved {len(modes_list)} custom mode(s) to {filepath}")
+    except Exception as e:
+        print(f"[Settings] Failed to save {filepath}: {e}")
 
 # Global singleton
 settings = SettingsManager()

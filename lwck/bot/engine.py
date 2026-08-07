@@ -40,6 +40,7 @@ class GameEngine:
         self.detector = TemplateDetector()
         self.current_state: GameState = GameState.UNKNOWN
         self.current_main_state: GameState = GameState.UNKNOWN
+        self.current_running_mode = None
 
     def detect_state(self, screen: np.ndarray | None = None) -> "GameState":
         """
@@ -76,58 +77,67 @@ class GameEngine:
             state_logger.log_state(state, main_state=self.current_main_state)
             return state
 
-    def play_mode(self, mode_id: str):
+    def play_mode(self, mode_id: str, on_complete=None):
         """
         Executes the specified mode once in a separate thread.
         """
         import threading
-        from lwck.bot.modes import AVAILABLE_MODES
+        from lwck.bot.modes import get_available_modes
 
-        if self.current_running_mode is not None and self.current_running_mode.id not in ("none", "schedule"):
-            print(f"[Engine] Cannot switch mode: Mode '{self.current_running_mode.display_name}' is already running!")
+        running_mode = getattr(self, "current_running_mode", None)
+        if running_mode is not None and running_mode.id not in ("none", "schedule"):
+            print(f"[Engine] Cannot switch mode: Mode '{running_mode.display_name}' is already running!")
             return
 
-        mode = next((m for m in AVAILABLE_MODES if m.id == mode_id), None)
+        available_modes = get_available_modes()
+        mode = next((m for m in available_modes if m.id == mode_id), None)
         if not mode:
             print(f"[Engine] Mode '{mode_id}' not found.")
             return
 
         def _run():
-            self.focus()
-            time.sleep(0.1)
-            
-            if not self.wm.is_focused():
-                print(f"[Engine] Cannot play mode '{mode.display_name}': Failed to focus game window.")
-                return
-
-            coords = self.get_coordinates()
-            if not coords:
-                print(f"[Engine] Cannot play mode '{mode.display_name}': Coordinates unavailable.")
-                return
-
-            screen = self.get_screenshot()
-            if screen is None:
-                print(f"[Engine] Cannot play mode '{mode.display_name}': Failed to capture screen.")
-                return
-
-            print(f"[Engine] Playing mode '{mode.display_name}'...")
-            self.current_running_mode = mode
-            self.input.lock()
+            was_paused = self.is_paused
+            self.is_paused = False
             try:
-                mode.execute(self, screen, coords, self.detector)
-            except Exception as e:
-                print(f"[Engine] Error executing mode '{mode.display_name}': {e}")
+                self.focus()
+                time.sleep(0.1)
+                
+                if not self.wm.is_focused():
+                    print(f"[Engine] Cannot play mode '{mode.display_name}': Failed to focus game window.")
+                    return
+
+                coords = self.get_coordinates()
+                if not coords:
+                    print(f"[Engine] Cannot play mode '{mode.display_name}': Coordinates unavailable.")
+                    return
+
+                screen = self.get_screenshot()
+                if screen is None:
+                    print(f"[Engine] Cannot play mode '{mode.display_name}': Failed to capture screen.")
+                    return
+
+                print(f"[Engine] Playing mode '{mode.display_name}'...")
+                self.current_running_mode = mode
+                self.input.lock()
+                try:
+                    mode.execute(self, screen, coords, self.detector)
+                except Exception as e:
+                    print(f"[Engine] Error executing mode '{mode.display_name}': {e}")
+                finally:
+                    self.input.unlock()
+                    self.current_running_mode = None
+                    from lwck.config.settings import settings
+                    settings.set_parameter("current_mode", "none")
+                    print(f"[Engine] Mode '{mode.display_name}' finished. Reset to 'none'.")
             finally:
-                self.input.unlock()
-                self.current_running_mode = None
-                from lwck.config.settings import settings
-                settings.set_parameter("current_mode", "none")
-                print(f"[Engine] Mode '{mode.display_name}' finished. Reset to 'none'.")
+                self.is_paused = was_paused
+                if on_complete:
+                    on_complete()
 
         # Run in a separate thread so it doesn't block GUI or the main executor
         threading.Thread(target=_run, daemon=True).start()
 
-    def play_action(self, action_id: str):
+    def play_action(self, action_id: str, on_complete=None):
         """
         Executes the specified action once in a separate thread.
         """
@@ -140,32 +150,39 @@ class GameEngine:
             return
 
         def _run():
-            self.focus()
-            time.sleep(0.1)
-            
-            if not self.wm.is_focused():
-                print(f"[Engine] Cannot play action '{action.display_name}': Failed to focus game window.")
-                return
-
-            coords = self.get_coordinates()
-            if not coords:
-                print(f"[Engine] Cannot play action '{action.display_name}': Coordinates unavailable.")
-                return
-
-            screen = self.get_screenshot()
-            if screen is None:
-                print(f"[Engine] Cannot play action '{action.display_name}': Failed to capture screen.")
-                return
-
-            print(f"[Engine] Playing action '{action.display_name}'...")
-            self.input.lock()
+            was_paused = self.is_paused
+            self.is_paused = False
             try:
-                action.execute(self, screen, coords, self.detector)
-            except Exception as e:
-                print(f"[Engine] Error executing action '{action.display_name}': {e}")
+                self.focus()
+                time.sleep(0.1)
+                
+                if not self.wm.is_focused():
+                    print(f"[Engine] Cannot play action '{action.display_name}': Failed to focus game window.")
+                    return
+
+                coords = self.get_coordinates()
+                if not coords:
+                    print(f"[Engine] Cannot play action '{action.display_name}': Coordinates unavailable.")
+                    return
+
+                screen = self.get_screenshot()
+                if screen is None:
+                    print(f"[Engine] Cannot play action '{action.display_name}': Failed to capture screen.")
+                    return
+
+                print(f"[Engine] Playing action '{action.display_name}'...")
+                self.input.lock()
+                try:
+                    action.execute(self, screen, coords, self.detector)
+                except Exception as e:
+                    print(f"[Engine] Error executing action '{action.display_name}': {e}")
+                finally:
+                    self.input.unlock()
+                    print(f"[Engine] Action '{action.display_name}' finished.")
             finally:
-                self.input.unlock()
-                print(f"[Engine] Action '{action.display_name}' finished.")
+                self.is_paused = was_paused
+                if on_complete:
+                    on_complete()
 
         threading.Thread(target=_run, daemon=True).start()
 
@@ -175,6 +192,18 @@ class GameEngine:
         """
         self.is_paused = not self.is_paused
         return self.is_paused
+
+    def stop_doing(self):
+        """
+        Stops the currently executing action or mode sequence immediately.
+        """
+        print("[Engine] Stop doing command triggered (<shift>+s)! Halting current execution...")
+        self.is_paused = True
+        self.current_running_mode = None
+        try:
+            self.input.unlock()
+        except Exception:
+            pass
 
     def resume(self):
         """
@@ -192,9 +221,11 @@ class GameEngine:
 
     def shutdown(self, wait=True):
         """
-        Shuts down the background action thread.
+        Shuts down the background action thread and cleans up screenshots.
         """
         self.executor.shutdown(wait=wait)
+        if hasattr(self, "screenshot"):
+            self.screenshot.clean_screenshots()
 
     def wait_actions(self):
         """
